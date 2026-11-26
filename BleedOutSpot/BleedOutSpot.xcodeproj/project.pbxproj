@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		F20B63F830B8B243006126D4 /* ModelPaints in Frameworks */ = {isa = PBXBuildFile; productRef = F20B63F730B8B243006126D4 /* ModelPaints */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		F20B63B630B89AAA006126D4 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +56,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F20B63F830B8B243006126D4 /* ModelPaints in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +117,7 @@
 			);
 			name = BleedOutSpot;
 			packageProductDependencies = (
+				F20B63F730B8B243006126D4 /* ModelPaints */,
 			);
 			productName = BleedOutSpot;
 			productReference = F20B63A630B89AA9006126D4 /* BleedOutSpot.app */;
@@ -195,6 +201,9 @@
 			);
 			mainGroup = F20B639D30B89AA9006126D4;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F20B63F630B8B243006126D4 /* XCRemoteSwiftPackageReference "ModelPaints" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F20B63A730B89AA9006126D4 /* Products */;
 			projectDirPath = "";
@@ -570,6 +579,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F20B63F630B8B243006126D4 /* XCRemoteSwiftPackageReference "ModelPaints" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/DomScafati/ModelPaints.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F20B63F730B8B243006126D4 /* ModelPaints */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F20B63F630B8B243006126D4 /* XCRemoteSwiftPackageReference "ModelPaints" */;
+			productName = ModelPaints;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F20B639E30B89AA9006126D4 /* Project object */;
 }
