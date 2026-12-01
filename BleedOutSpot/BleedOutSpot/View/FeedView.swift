@@ -173,13 +173,6 @@ struct FeedView: View {
     }
 }
 
-// Warm near-blacks from the mockup that ModelPaints doesn't include
-private extension Color {
-    static let feedBackground = Color.hexStringToColor(hex: "13100F")
-    static let cardBackground = Color.hexStringToColor(hex: "1E1917")
-    static let barBackground = Color.hexStringToColor(hex: "0F0D0C")
-}
-
 #Preview {
     FeedView()
 }
