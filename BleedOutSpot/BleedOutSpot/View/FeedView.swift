@@ -28,11 +28,11 @@ struct FeedView: View {
     
     var header: some View {
         VStack(spacing: 2) {
-            Text("Bleed Out Spot")
+            Text(.appTitle)
                 .font(.largeTitle.bold())
                 .foregroundStyle(Color.screamingSkull)
             
-            Text("CHRONICLE OF THE FALLEN")
+            Text(.appSubtitle)
                 .font(.caption)
                 .tracking(3)
                 .foregroundStyle(Color.tallarnSand)
@@ -44,7 +44,11 @@ struct FeedView: View {
     }
     
     func card(post: Post) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
+        var postedString: String {
+            return "\(post.postedAt.formatted(date: .abbreviated, time: .shortened))"
+        }
+        
+       return VStack(alignment: .leading, spacing: 0) {
             // Header
             HStack(spacing: 12) {
                 Image("sample_2")
@@ -59,7 +63,7 @@ struct FeedView: View {
                         .font(.headline)
                         .foregroundStyle(Color.screamingSkull)
                     
-                    Text("Fell \(post.postedAt.formatted(date: .abbreviated, time: .shortened))")
+                    Text(.fellAt(postedAt: postedString))
                         .font(.footnote)
                         .foregroundStyle(Color.zandriDust)
                 }
@@ -80,7 +84,7 @@ struct FeedView: View {
             // Cause
             if let cause = post.causeOfDeath {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("CAUSE OF DEATH")
+                    Text(.causeOfDeath)
                         .font(.caption)
                         .tracking(2)
                         .foregroundStyle(Color.tallarnSand)
@@ -121,7 +125,7 @@ struct FeedView: View {
             HStack(spacing: 12) {
                 Image(systemName: "bubble.left")
                 
-                Text("^[\(post.comments.count) whisper](inflect: true)")
+                Text(.whisper(count: post.comments.count))
             }
             .font(.subheadline)
             .foregroundStyle(Color.zandriDust)
@@ -137,7 +141,7 @@ struct FeedView: View {
     
     var bottomBar: some View {
         HStack {
-            Button("CHRONICLE") { }
+            Button(.chronicleFeedTab) { }
                 .foregroundStyle(Color.tallarnSand)
                 .frame(maxWidth: .infinity)
             
@@ -151,7 +155,7 @@ struct FeedView: View {
             }
             .accessibilityLabel("New post")
             
-            Button("PROFILE") { }
+            Button(.profileButton) { }
                 .foregroundStyle(Color.zandriDust)
                 .frame(maxWidth: .infinity)
         }
