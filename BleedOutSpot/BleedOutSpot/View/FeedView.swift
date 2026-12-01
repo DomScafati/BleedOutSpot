@@ -9,12 +9,12 @@ import SwiftUI
 import ModelPaints
 
 struct FeedView: View {
-    var posts = SampleData.shared.posts
+    @State var viewModel = FeedViewModel()
     
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 20) {
-                ForEach(posts, id: \.self) { post in
+                ForEach(viewModel.allPosts, id: \.self) { post in
                     card(post: post)
                 }
             }
