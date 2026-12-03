@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Post: Hashable {
+struct Post: Hashable, Identifiable {
     let id: UUID
     let user: User
     let postedAt: Date

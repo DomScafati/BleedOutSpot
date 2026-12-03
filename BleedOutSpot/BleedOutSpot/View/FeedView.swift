@@ -7,9 +7,11 @@
 
 import SwiftUI
 import ModelPaints
+import MapKit
 
 struct FeedView: View {
-    @State var viewModel = FeedViewModel()
+    @State var viewModel: FeedViewModel = FeedViewModel()
+    @State var selectedPost: Post?
     
     var body: some View {
         ScrollView {
@@ -24,6 +26,10 @@ struct FeedView: View {
         .safeAreaInset(edge: .top, spacing: 0) { header }
         .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
         .fontDesign(.serif)
+        .sheet(item: $selectedPost) { post in
+            LocationSheet(name: post.location,
+                          coordinate: CLLocationCoordinate2D(latitude: 47.6205, longitude: -122.3493))
+        }
     }
     
     var header: some View {
@@ -48,7 +54,7 @@ struct FeedView: View {
             return "\(post.postedAt.formatted(date: .abbreviated, time: .shortened))"
         }
         
-       return VStack(alignment: .leading, spacing: 0) {
+        return VStack(alignment: .leading, spacing: 0) {
             // Header
             HStack(spacing: 12) {
                 Image("sample_2")
@@ -57,6 +63,7 @@ struct FeedView: View {
                     .frame(width: 44, height: 44)
                     .clipShape(.circle)
                     .overlay(Circle().stroke(Color.tallarnSand, lineWidth: 1.5))
+                    .allowsHitTesting(false)
                 
                 VStack(alignment: .leading, spacing: 0) {
                     Text(post.user.name)
@@ -77,6 +84,7 @@ struct FeedView: View {
                     Image("sample_1")
                         .resizable()
                         .scaledToFill()
+                        .allowsHitTesting(false)
                 }
                 .clipped()
                 .padding(.horizontal, 6)
@@ -107,7 +115,8 @@ struct FeedView: View {
                     .foregroundStyle(Color.wazdakkaRed)
                 
                 Button {
-                    print("test")
+                    selectedPost = post
+                    print("button tapped")
                 } label: {
                     Text(post.location)
                         .font(.subheadline)
