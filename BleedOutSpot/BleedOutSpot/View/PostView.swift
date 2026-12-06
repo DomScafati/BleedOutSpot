@@ -22,6 +22,7 @@ struct PostView: View {
 
     @State private var draft = ""
     @Environment(\.dismiss) private var dismiss
+    @Environment(Router.self) private var router
 
     var body: some View {
         ScrollView {
@@ -64,18 +65,22 @@ struct PostView: View {
 
     var author: some View {
         HStack(spacing: 12) {
-            Image("sample_2")
-                .resizable()
-                .scaledToFill()
-                .frame(width: 44, height: 44)
-                .clipShape(.circle)
-                .overlay(Circle().stroke(Color.tallarnSand, lineWidth: 1.5))
-                .allowsHitTesting(false)
+            Button {
+                router.push(.profile)
+            } label: {
+                Image("sample_2")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 44, height: 44)
+                    .clipShape(.circle)
+                    .overlay(Circle().stroke(Color.tallarnSand, lineWidth: 1.5))
+                    .allowsHitTesting(false)
 
-            VStack(alignment: .leading, spacing: 0) {
-                Text(userName)
-                    .font(.headline)
-                    .foregroundStyle(Color.screamingSkull)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(userName)
+                        .font(.headline)
+                        .foregroundStyle(Color.screamingSkull)
+            }
 
                 Text(.fellAt(postedAt: postedAt))
                     .font(.footnote)

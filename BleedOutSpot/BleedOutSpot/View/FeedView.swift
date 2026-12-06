@@ -12,6 +12,7 @@ import MapKit
 struct FeedView: View {
     @State var viewModel: FeedViewModel = FeedViewModel()
     @State var selectedPost: Post?
+    @State var selectedThread: Post?
     
     var body: some View {
         ScrollView {

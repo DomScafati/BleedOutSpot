@@ -1,6 +1,12 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "" : {
+
+    },
+    "Add an image" : {
+
+    },
     "appSubtitle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22,6 +28,15 @@
           }
         }
       }
+    },
+    "Back" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "CAUSE OF DEATH" : {
+
     },
     "causeOfDeath" : {
       "extractionState" : "manual",
@@ -59,6 +74,27 @@
         }
       }
     },
+    "How did you fall?" : {
+
+    },
+    "Leave a whisper…" : {
+
+    },
+    "Leave blank and fate will choose." : {
+
+    },
+    "Leave blank to use your coordinates." : {
+
+    },
+    "Let fate choose" : {
+
+    },
+    "LOCATION NAME" : {
+
+    },
+    "Mark Your Spot" : {
+
+    },
     "New post" : {
 
     },
@@ -75,6 +111,21 @@
           }
         }
       }
+    },
+    "RECORD MY DEATH" : {
+
+    },
+    "Sealed when you post" : {
+
+    },
+    "SEND" : {
+
+    },
+    "The Fallen" : {
+
+    },
+    "TIME OF DEATH" : {
+
     },
     "whisper" : {
       "extractionState" : "manual",
@@ -98,6 +149,9 @@
           }
         }
       }
+    },
+    "WHISPERS (%lld)" : {
+
     }
   },
   "version" : "1.1"
