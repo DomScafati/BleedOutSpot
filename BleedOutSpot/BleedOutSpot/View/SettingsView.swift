@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import ModelPaints
 
 struct SettingsView: View {
     var body: some View {
