@@ -4,6 +4,9 @@
     "" : {
 
     },
+    "%@" : {
+
+    },
     "^[%lld death](inflect: true) recorded" : {
 
     },

@@ -9,24 +9,15 @@ import SwiftUI
 import ModelPaints
 
 struct PostView: View {
-    // Hard-coded draft data, to be replaced by a Post
-    private let userName = "morwen_ashfall"
-    private let postedAt = "26 Nov 2026 at 11:42 PM"
-    private let cause = "Challenged the stairs after leg day"
-    private let location = "The Weeping Stairwell"
-    private let whispers: [(name: String, time: String, message: String)] = [
-        ("gregor.the.tired", "11:48 PM", "A brave soul. The elevator was right there."),
-        ("sister_vell", "11:56 PM", "I lit a candle on the third landing."),
-        ("oddric", "12:10 AM", "Can I have your boots?")
-    ]
-
+    private let post: Post
     @State private var draft = ""
     @State private var hasScrolled = false
     private let navigateToComments: Bool
     @Environment(\.dismiss) private var dismiss
     @Environment(Router.self) private var router
 
-    init(navigateToComments: Bool) {
+    init(post: Post, navigateToComments: Bool) {
+        self.post = post
         self.navigateToComments = navigateToComments
     }
     
@@ -94,12 +85,12 @@ struct PostView: View {
                     .allowsHitTesting(false)
 
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(userName)
+                    Text(post.user.name)
                         .font(.headline)
                         .foregroundStyle(Color.screamingSkull)
             }
 
-                Text(.fellAt(postedAt: postedAt))
+                Text(.fellAt(postedAt: post.postedAt.formatted(date:.abbreviated, time: .shortened)))
                     .font(.footnote)
                     .foregroundStyle(Color.zandriDust)
             }
@@ -123,21 +114,23 @@ struct PostView: View {
 
     var details: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(.causeOfDeath)
-                .font(.caption)
-                .tracking(2)
-                .foregroundStyle(Color.tallarnSand)
+            if let cause = post.causeOfDeath {
+                Text(.causeOfDeath)
+                    .font(.caption)
+                    .tracking(2)
+                    .foregroundStyle(Color.tallarnSand)
 
-            Text(cause)
-                .font(.title3)
-                .italic()
-                .foregroundStyle(Color.screamingSkull)
+                Text(cause)
+                    .font(.title3)
+                    .italic()
+                    .foregroundStyle(Color.screamingSkull)
+            }
 
             HStack(spacing: 12) {
                 Image(systemName: "mappin.and.ellipse")
                     .foregroundStyle(Color.wazdakkaRed)
 
-                Text(location)
+                Text(post.location)
                     .font(.subheadline)
                     .foregroundStyle(Color.screamingSkull)
                     .underline()
@@ -151,21 +144,21 @@ struct PostView: View {
 
     var comments: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Text("WHISPERS (\(whispers.count))")
+            Text("WHISPERS (\(post.comments.count))")
                 .font(.subheadline.bold())
                 .tracking(2)
                 .foregroundStyle(Color.tallarnSand)
 
-            ForEach(whispers, id: \.name) { whisper in
+            ForEach(post.comments, id: \.id) { whisper in
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Text(whisper.name)
+                        Text("\(whisper.user.name)")
                             .font(.subheadline.bold())
                             .foregroundStyle(Color.screamingSkull)
 
                         Spacer()
 
-                        Text(whisper.time)
+                        Text(whisper.postedAt.formatted(date: .omitted, time: .shortened))
                             .font(.footnote)
                             .foregroundStyle(Color.zandriDust)
                     }
@@ -221,6 +214,6 @@ struct PostView: View {
 
 #Preview {
     NavigationStack {
-        PostView(navigateToComments: false)
+        PostView(post: Post.samplePosts[0], navigateToComments: false)
     }
 }

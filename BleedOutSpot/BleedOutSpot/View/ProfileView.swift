@@ -99,7 +99,7 @@ struct ProfileView: View {
                                                style: .circular)
 
         return Button {
-            router.push(.post(false))
+            router.push(.post(post, showComments: false))
         } label: {
             VStack(alignment: .leading, spacing: 0) {
                 // The clear color sets the size, so the photo can't stretch the card

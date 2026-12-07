@@ -7,10 +7,8 @@
 
 import Foundation
 
-
-
 enum Route: Hashable {
-    case post(Bool)
+    case post(Post, showComments: Bool)
     case newPost
     case profile
     case settings

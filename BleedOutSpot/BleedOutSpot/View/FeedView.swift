@@ -86,7 +86,7 @@ struct FeedView: View {
             
             // Image: the clear color sets the size, so the photo can't stretch the card
             Button {
-                router.push(.post(false))
+                router.push(.post(post, showComments: false))
             } label: {
                 Color.clear
                     .frame(height: 220)
@@ -144,7 +144,7 @@ struct FeedView: View {
             cardDivider
             
             Button {
-                router.push(.post(true))
+                router.push(.post(post, showComments: true))
             } label: {
                 // Comments
                 HStack(spacing: 12) {
