@@ -58,6 +58,7 @@ struct NewPostView: View {
                 }
                 .foregroundStyle(Color.screamingSkull)
                 .padding(.leading, 20)
+                .accessibilityIdentifier(Accessibility.NewPost.cancelButton)
             }
             .background(Color.barBackground)
             .overlay(alignment: .bottom) { hairline }
@@ -131,7 +132,6 @@ struct NewPostView: View {
                                 .stroke(Color.tallarnSand.opacity(0.7), lineWidth: 1)
                         }
                 }
-                .accessibilityLabel("Let fate choose")
             }
 
             fieldHint("Leave blank and fate will choose.")
@@ -173,6 +173,7 @@ struct NewPostView: View {
                         .stroke(Color.tallarnSand, lineWidth: 2)
                 }
         }
+        .accessibilityIdentifier(Accessibility.NewPost.recordButton)
         .padding(.horizontal, 20)
         .padding(.vertical, 16)
         .background(Color.feedBackground)

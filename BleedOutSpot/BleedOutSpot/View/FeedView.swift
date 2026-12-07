@@ -86,7 +86,7 @@ struct FeedView: View {
             
             // Image: the clear color sets the size, so the photo can't stretch the card
             Button {
-                router.push(.post)
+                router.push(.post(false))
             } label: {
                 Color.clear
                     .frame(height: 220)
@@ -144,8 +144,7 @@ struct FeedView: View {
             cardDivider
             
             Button {
-                // TODO: set up a flag in PostView that responds to a value from the enum. That way i can set the state of this page on init
-                router.push(.post)
+                router.push(.post(true))
             } label: {
                 // Comments
                 HStack(spacing: 12) {

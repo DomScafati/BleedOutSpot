@@ -21,17 +21,34 @@ struct PostView: View {
     ]
 
     @State private var draft = ""
+    @State private var hasScrolled = false
+    private let navigateToComments: Bool
     @Environment(\.dismiss) private var dismiss
     @Environment(Router.self) private var router
 
+    init(navigateToComments: Bool) {
+        self.navigateToComments = navigateToComments
+    }
+    
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                author
-                photo
-                details
-                hairline
-                comments
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    author
+                    photo
+                    details
+                    hairline
+                    comments
+                        .id("comments")
+                }
+            }
+            .task {
+                guard navigateToComments, !hasScrolled else { return }
+                hasScrolled = true
+                try? await Task.sleep(for: .milliseconds(400))
+                withAnimation(.easeInOut(duration: 0.5)) {
+                    proxy.scrollTo("comments", anchor: .top)
+                }
             }
         }
         .background(Color.feedBackground)
@@ -56,7 +73,7 @@ struct PostView: View {
                         .foregroundStyle(Color.screamingSkull)
                         .frame(width: 44, height: 44)
                 }
-                .accessibilityLabel("Back")
+                .accessibilityIdentifier(Accessibility.Post.backButton)
                 .padding(.leading, 8)
             }
             .background(Color.barBackground)
@@ -86,6 +103,7 @@ struct PostView: View {
                     .font(.footnote)
                     .foregroundStyle(Color.zandriDust)
             }
+            .accessibilityIdentifier(Accessibility.Post.authorButton)
         }
         .padding(16)
     }
@@ -203,6 +221,6 @@ struct PostView: View {
 
 #Preview {
     NavigationStack {
-        PostView()
+        PostView(navigateToComments: false)
     }
 }

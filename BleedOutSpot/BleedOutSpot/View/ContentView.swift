@@ -16,8 +16,8 @@ struct ContentView: View {
             FeedView()
                 .navigationDestination(for: Route.self) { route in
                     switch route {
-                    case .post:
-                        PostView()
+                    case .post(let shouldNavigateToComments):
+                        PostView(navigateToComments: shouldNavigateToComments)
                     case .newPost:
                         NewPostView()
                     case .profile:
