@@ -23,7 +23,7 @@ struct ContentView: View {
                     case .profile:
                         ProfileView()
                     case .settings:
-                        PostView() // settings view not done
+                        SettingsView()
                     }
                 }
         }

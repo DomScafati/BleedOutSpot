@@ -13,6 +13,7 @@ struct FeedView: View {
     @State var viewModel: FeedViewModel = FeedViewModel()
     @State var selectedPost: Post?
     @State var selectedThread: Post?
+    @Environment(Router.self) var router
     
     var body: some View {
         ScrollView {
@@ -58,37 +59,45 @@ struct FeedView: View {
         return VStack(alignment: .leading, spacing: 0) {
             // Header
             HStack(spacing: 12) {
-                Image("sample_2")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 44, height: 44)
-                    .clipShape(.circle)
-                    .overlay(Circle().stroke(Color.tallarnSand, lineWidth: 1.5))
-                    .allowsHitTesting(false)
-                
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(post.user.name)
-                        .font(.headline)
-                        .foregroundStyle(Color.screamingSkull)
+                Button {
+                    router.push(.profile)
+                } label: {
+                    Image("sample_2")
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 44, height: 44)
+                        .clipShape(.circle)
+                        .overlay(Circle().stroke(Color.tallarnSand, lineWidth: 1.5))
+                        .allowsHitTesting(false)
                     
-                    Text(.fellAt(postedAt: postedString))
-                        .font(.footnote)
-                        .foregroundStyle(Color.zandriDust)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(post.user.name)
+                            .font(.headline)
+                            .foregroundStyle(Color.screamingSkull)
+                        
+                        Text(.fellAt(postedAt: postedString))
+                            .font(.footnote)
+                            .foregroundStyle(Color.zandriDust)
+                    }
                 }
             }
             .padding(14)
             
             // Image: the clear color sets the size, so the photo can't stretch the card
-            Color.clear
-                .frame(height: 220)
-                .overlay {
-                    Image("sample_1")
-                        .resizable()
-                        .scaledToFill()
-                        .allowsHitTesting(false)
-                }
-                .clipped()
-                .padding(.horizontal, 6)
+            Button {
+                router.push(.post)
+            } label: {
+                Color.clear
+                    .frame(height: 220)
+                    .overlay {
+                        Image("sample_1")
+                            .resizable()
+                            .scaledToFill()
+                            .allowsHitTesting(false)
+                    }
+                    .clipped()
+                    .padding(.horizontal, 6)
+            }
             
             // Cause
             if let cause = post.causeOfDeath {
@@ -131,15 +140,20 @@ struct FeedView: View {
             
             cardDivider
             
-            // Comments
-            HStack(spacing: 12) {
-                Image(systemName: "bubble.left")
-                
-                Text(.whisper(count: post.comments.count))
+            Button {
+                // TODO: set up a flag in PostView that responds to a value from the enum. That way i can set the state of this page on init
+                router.push(.post)
+            } label: {
+                // Comments
+                HStack(spacing: 12) {
+                    Image(systemName: "bubble.left")
+                    
+                    Text(.whisper(count: post.comments.count))
+                }
+                .font(.subheadline)
+                .foregroundStyle(Color.zandriDust)
+                .padding(14)
             }
-            .font(.subheadline)
-            .foregroundStyle(Color.zandriDust)
-            .padding(14)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.cardBackground, in: .rect(cornerRadius: 6))
@@ -155,7 +169,9 @@ struct FeedView: View {
                 .foregroundStyle(Color.tallarnSand)
                 .frame(maxWidth: .infinity)
             
-            Button { } label: {
+            Button {
+                router.push(.newPost)
+            } label: {
                 Image(systemName: "plus")
                     .font(.title2.bold())
                     .foregroundStyle(Color.screamingSkull)
