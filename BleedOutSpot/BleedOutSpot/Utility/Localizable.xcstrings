@@ -4,6 +4,9 @@
     "" : {
 
     },
+    "^[%lld death](inflect: true) recorded" : {
+
+    },
     "Add an image" : {
 
     },
@@ -28,9 +31,6 @@
           }
         }
       }
-    },
-    "Back" : {
-
     },
     "Cancel" : {
 
@@ -60,9 +60,6 @@
         }
       }
     },
-    "Close" : {
-
-    },
     "fellAt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -86,16 +83,10 @@
     "Leave blank to use your coordinates." : {
 
     },
-    "Let fate choose" : {
-
-    },
     "LOCATION NAME" : {
 
     },
     "Mark Your Spot" : {
-
-    },
-    "New post" : {
 
     },
     "OPEN IN MAPS" : {
@@ -125,6 +116,9 @@
 
     },
     "TIME OF DEATH" : {
+
+    },
+    "Wandering since %@" : {
 
     },
     "whisper" : {

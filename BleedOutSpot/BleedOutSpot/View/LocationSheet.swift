@@ -80,7 +80,7 @@ struct LocationSheet: View {
                     .foregroundStyle(Color.ink)
                     .frame(width: 44, height: 44)
             }
-            .accessibilityLabel("Close")
+            .accessibilityIdentifier(Accessibility.LocationSheet.closeButton)
         }
     }
     
@@ -108,6 +108,7 @@ struct LocationSheet: View {
                         .stroke(Color.pinOutline, lineWidth: 2)
                 }
         }
+        .accessibilityIdentifier(Accessibility.LocationSheet.openInMapsButton)
     }
     
     private func openInMaps() {

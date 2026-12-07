@@ -80,6 +80,7 @@ struct FeedView: View {
                             .foregroundStyle(Color.zandriDust)
                     }
                 }
+                .accessibilityIdentifier(Accessibility.Feed.authorButton)
             }
             .padding(14)
             
@@ -98,6 +99,7 @@ struct FeedView: View {
                     .clipped()
                     .padding(.horizontal, 6)
             }
+            .accessibilityIdentifier(Accessibility.Feed.photoButton)
             
             // Cause
             if let cause = post.causeOfDeath {
@@ -135,6 +137,7 @@ struct FeedView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                 }
+                .accessibilityIdentifier(Accessibility.Feed.locationButton)
             }
             .padding(14)
             
@@ -154,6 +157,7 @@ struct FeedView: View {
                 .foregroundStyle(Color.zandriDust)
                 .padding(14)
             }
+            .accessibilityIdentifier(Accessibility.Feed.commentsButton)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.cardBackground, in: .rect(cornerRadius: 6))
@@ -179,11 +183,16 @@ struct FeedView: View {
                     .background(Color.khorneRed, in: .circle)
                     .overlay(Circle().stroke(Color.tallarnSand, lineWidth: 2))
             }
-            .accessibilityLabel("New post")
+            .accessibilityIdentifier(Accessibility.Feed.newPostButton)
             
-            Button(.profileButton) { }
-                .foregroundStyle(Color.zandriDust)
-                .frame(maxWidth: .infinity)
+            Button {
+                router.push(.profile)
+            } label: {
+                Text(.profileButton)
+            }
+            .accessibilityIdentifier(Accessibility.Feed.profileButton)
+            .foregroundStyle(Color.zandriDust)
+            .frame(maxWidth: .infinity)
         }
         .font(.caption)
         .tracking(1)
