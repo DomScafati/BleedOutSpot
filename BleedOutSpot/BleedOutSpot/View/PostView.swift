@@ -28,7 +28,7 @@ struct PostView: View {
                     author
                     photo
                     details
-                    hairline
+                    Hairline()
                     comments
                         .id("comments")
                 }
@@ -68,34 +68,16 @@ struct PostView: View {
                 .padding(.leading, 8)
             }
             .background(Color.barBackground)
-            .overlay(alignment: .bottom) { hairline }
+            .overlay(alignment: .bottom) { Hairline() }
     }
 
     var author: some View {
-        HStack(spacing: 12) {
-            Button {
-                router.push(.profile)
-            } label: {
-                Image("sample_2")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 44, height: 44)
-                    .clipShape(.circle)
-                    .overlay(Circle().stroke(Color.tallarnSand, lineWidth: 1.5))
-                    .allowsHitTesting(false)
-
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(post.user.name)
-                        .font(.headline)
-                        .foregroundStyle(Color.screamingSkull)
-            }
-
-                Text(.fellAt(postedAt: post.postedAt.formatted(date:.abbreviated, time: .shortened)))
-                    .font(.footnote)
-                    .foregroundStyle(Color.zandriDust)
-            }
-            .accessibilityIdentifier(Accessibility.Post.authorButton)
+        Button {
+            router.push(.profile)
+        } label: {
+            AuthorRow(post: post)
         }
+        .accessibilityIdentifier(Accessibility.Post.authorButton)
         .padding(16)
     }
 
@@ -115,15 +97,7 @@ struct PostView: View {
     var details: some View {
         VStack(alignment: .leading, spacing: 8) {
             if let cause = post.causeOfDeath {
-                Text(.causeOfDeath)
-                    .font(.caption)
-                    .tracking(2)
-                    .foregroundStyle(Color.tallarnSand)
-
-                Text(cause)
-                    .font(.title3)
-                    .italic()
-                    .foregroundStyle(Color.screamingSkull)
+                CauseOfDeathView(cause: cause)
             }
 
             HStack(spacing: 12) {
@@ -203,12 +177,7 @@ struct PostView: View {
         }
         .padding(16)
         .background(Color.barBackground)
-        .overlay(alignment: .top) { hairline }
-    }
-
-    var hairline: some View {
-        Color.agraxEarthshade
-            .frame(height: 1)
+        .overlay(alignment: .top) { Hairline() }
     }
 }
 

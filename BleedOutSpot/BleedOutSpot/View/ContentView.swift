@@ -18,8 +18,6 @@ struct ContentView: View {
                     switch route {
                     case .post(let post, let showComments):
                         PostView(post: post, navigateToComments: showComments)
-                    case .newPost:
-                        NewPostView()
                     case .profile:
                         ProfileView()
                     case .settings:

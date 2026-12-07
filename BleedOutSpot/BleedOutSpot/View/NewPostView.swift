@@ -21,6 +21,11 @@ struct NewPostView: View {
     @State private var locationName = ""
     @State private var cause = ""
     @Environment(\.dismiss) private var dismiss
+    private let onSave: (Post) -> Void
+
+    init(onSave: @escaping (Post) -> Void) {
+        self.onSave = onSave
+    }
 
     var body: some View {
         ScrollView {
@@ -61,7 +66,7 @@ struct NewPostView: View {
                 .accessibilityIdentifier(Accessibility.NewPost.cancelButton)
             }
             .background(Color.barBackground)
-            .overlay(alignment: .bottom) { hairline }
+            .overlay(alignment: .bottom) { Hairline() }
     }
 
     var imagePicker: some View {
@@ -140,7 +145,7 @@ struct NewPostView: View {
 
     var timeOfDeathRow: some View {
         VStack(spacing: 0) {
-            hairline
+            Hairline()
 
             HStack {
                 fieldLabel("TIME OF DEATH")
@@ -153,13 +158,21 @@ struct NewPostView: View {
             }
             .padding(.vertical, 18)
 
-            hairline
+            Hairline()
         }
     }
 
     var recordButton: some View {
         Button {
-            // TODO: save the post
+            // Sample user until there's a signed-in user
+            let post = Post(id: UUID(),
+                            user: User.sampleUsers[0],
+                            postedAt: Date(),
+                            imageURL: URL(fileURLWithPath: ""),
+                            location: locationName.isEmpty ? coordinatesPlaceholder : locationName,
+                            causeOfDeath: cause.isEmpty ? fatedCauses.randomElement() : cause,
+                            comments: [])
+            onSave(post)
             dismiss()
         } label: {
             Text("RECORD MY DEATH")
@@ -191,11 +204,6 @@ struct NewPostView: View {
             .font(.footnote)
             .foregroundStyle(Color.zandriDust)
     }
-
-    var hairline: some View {
-        Color.agraxEarthshade
-            .frame(height: 1)
-    }
 }
 
 private struct InputFieldStyle: ViewModifier {
@@ -213,5 +221,5 @@ private struct InputFieldStyle: ViewModifier {
 }
 
 #Preview {
-    NewPostView()
+    NewPostView { _ in }
 }

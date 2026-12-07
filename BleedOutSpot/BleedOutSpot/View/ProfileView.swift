@@ -20,7 +20,7 @@ struct ProfileView: View {
         ScrollView {
             VStack(spacing: 0) {
                 profileHeader
-                hairline
+                Hairline()
                 postGrid
             }
         }
@@ -127,11 +127,6 @@ struct ProfileView: View {
             .contentShape(outerArch)
         }
         .accessibilityIdentifier(Accessibility.Profile.postButton)
-    }
-
-    var hairline: some View {
-        Color.agraxEarthshade
-            .frame(height: 1)
     }
 }
 

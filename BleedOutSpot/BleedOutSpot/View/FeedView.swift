@@ -13,6 +13,7 @@ struct FeedView: View {
     @State var viewModel: FeedViewModel = FeedViewModel()
     @State var selectedPost: Post?
     @State var selectedThread: Post?
+    @State private var isShowingNewPost = false
     @Environment(Router.self) var router
     
     var body: some View {
@@ -32,6 +33,11 @@ struct FeedView: View {
             LocationSheet(name: post.location,
                           coordinate: CLLocationCoordinate2D(latitude: 47.6205, longitude: -122.3493))
         }
+        .sheet(isPresented: $isShowingNewPost) {
+            NewPostView { post in
+                viewModel.allPosts.insert(post, at: 0)
+            }
+        }
     }
     
     var header: some View {
@@ -48,40 +54,18 @@ struct FeedView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
         .background(Color.barBackground)
-        .overlay(alignment: .bottom) { hairline }
+        .overlay(alignment: .bottom) { Hairline() }
     }
     
     func card(post: Post) -> some View {
-        var postedString: String {
-            return "\(post.postedAt.formatted(date: .abbreviated, time: .shortened))"
-        }
-        
         return VStack(alignment: .leading, spacing: 0) {
             // Header
-            HStack(spacing: 12) {
-                Button {
-                    router.push(.profile)
-                } label: {
-                    Image("sample_2")
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 44, height: 44)
-                        .clipShape(.circle)
-                        .overlay(Circle().stroke(Color.tallarnSand, lineWidth: 1.5))
-                        .allowsHitTesting(false)
-                    
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(post.user.name)
-                            .font(.headline)
-                            .foregroundStyle(Color.screamingSkull)
-                        
-                        Text(.fellAt(postedAt: postedString))
-                            .font(.footnote)
-                            .foregroundStyle(Color.zandriDust)
-                    }
-                }
-                .accessibilityIdentifier(Accessibility.Feed.authorButton)
+            Button {
+                router.push(.profile)
+            } label: {
+                AuthorRow(post: post)
             }
+            .accessibilityIdentifier(Accessibility.Feed.authorButton)
             .padding(14)
             
             // Image: the clear color sets the size, so the photo can't stretch the card
@@ -103,19 +87,9 @@ struct FeedView: View {
             
             // Cause
             if let cause = post.causeOfDeath {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(.causeOfDeath)
-                        .font(.caption)
-                        .tracking(2)
-                        .foregroundStyle(Color.tallarnSand)
-                    
-                    Text(cause)
-                        .font(.title3)
-                        .italic()
-                        .foregroundStyle(Color.screamingSkull)
-                }
-                .padding(.horizontal, 14)
-                .padding(.top, 16)
+                CauseOfDeathView(cause: cause)
+                    .padding(.horizontal, 14)
+                    .padding(.top, 16)
             }
             
             cardDivider
@@ -173,7 +147,7 @@ struct FeedView: View {
                 .frame(maxWidth: .infinity)
             
             Button {
-                router.push(.newPost)
+                isShowingNewPost = true
             } label: {
                 Image(systemName: "plus")
                     .font(.title2.bold())
@@ -197,16 +171,11 @@ struct FeedView: View {
         .tracking(1)
         .padding(.vertical, 10)
         .background(Color.barBackground)
-        .overlay(alignment: .top) { hairline }
-    }
-    
-    var hairline: some View {
-        Color.agraxEarthshade
-            .frame(height: 1)
+        .overlay(alignment: .top) { Hairline() }
     }
     
     var cardDivider: some View {
-        hairline
+        Hairline()
             .padding(.horizontal, 14)
     }
 }
