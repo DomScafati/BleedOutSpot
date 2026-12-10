@@ -14,7 +14,6 @@ struct PostView: View {
     @State private var hasScrolled = false
     private let navigateToComments: Bool
     @Environment(\.dismiss) private var dismiss
-    @Environment(Router.self) private var router
 
     init(post: Post, navigateToComments: Bool) {
         self.post = post
@@ -72,8 +71,8 @@ struct PostView: View {
     }
 
     var author: some View {
-        Button {
-            router.push(.profile)
+        NavigationLink {
+            ProfileView()
         } label: {
             AuthorRow(post: post)
         }

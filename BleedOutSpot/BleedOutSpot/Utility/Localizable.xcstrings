@@ -52,13 +52,13 @@
         }
       }
     },
-    "chronicleFeedTab" : {
+    "feedTab" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CHRONICLE"
+            "value" : "Feed"
           }
         }
       }
@@ -95,13 +95,13 @@
     "OPEN IN MAPS" : {
 
     },
-    "profileButton" : {
+    "profileTab" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PROFILE"
+            "value" : "Profile"
           }
         }
       }
@@ -114,6 +114,17 @@
     },
     "SEND" : {
 
+    },
+    "settingsTab" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
     },
     "The Fallen" : {
 

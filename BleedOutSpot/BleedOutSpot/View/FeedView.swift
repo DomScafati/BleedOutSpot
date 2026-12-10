@@ -14,7 +14,6 @@ struct FeedView: View {
     @State var selectedPost: Post?
     @State var selectedThread: Post?
     @State private var isShowingNewPost = false
-    @Environment(Router.self) var router
     
     var body: some View {
         ScrollView {
@@ -27,7 +26,7 @@ struct FeedView: View {
         }
         .background(Color.feedBackground)
         .safeAreaInset(edge: .top, spacing: 0) { header }
-        .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
+        .overlay(alignment: .bottomTrailing) { newPostButton.padding(20) }
         .fontDesign(.serif)
         .sheet(item: $selectedPost) { post in
             LocationSheet(name: post.location,
@@ -60,8 +59,8 @@ struct FeedView: View {
     func card(post: Post) -> some View {
         return VStack(alignment: .leading, spacing: 0) {
             // Header
-            Button {
-                router.push(.profile)
+            NavigationLink {
+                ProfileView()
             } label: {
                 AuthorRow(post: post)
             }
@@ -69,8 +68,8 @@ struct FeedView: View {
             .padding(14)
             
             // Image: the clear color sets the size, so the photo can't stretch the card
-            Button {
-                router.push(.post(post, showComments: false))
+            NavigationLink {
+                PostView(post: post, navigateToComments: false)
             } label: {
                 Color.clear
                     .frame(height: 220)
@@ -117,8 +116,8 @@ struct FeedView: View {
             
             cardDivider
             
-            Button {
-                router.push(.post(post, showComments: true))
+            NavigationLink {
+                PostView(post: post, navigateToComments: true)
             } label: {
                 // Comments
                 HStack(spacing: 12) {
@@ -140,38 +139,18 @@ struct FeedView: View {
         }
     }
     
-    var bottomBar: some View {
-        HStack {
-            Button(.chronicleFeedTab) { }
-                .foregroundStyle(Color.tallarnSand)
-                .frame(maxWidth: .infinity)
-            
-            Button {
-                isShowingNewPost = true
-            } label: {
-                Image(systemName: "plus")
-                    .font(.title2.bold())
-                    .foregroundStyle(Color.screamingSkull)
-                    .frame(width: 60, height: 60)
-                    .background(Color.khorneRed, in: .circle)
-                    .overlay(Circle().stroke(Color.tallarnSand, lineWidth: 2))
-            }
-            .accessibilityIdentifier(Accessibility.Feed.newPostButton)
-            
-            Button {
-                router.push(.profile)
-            } label: {
-                Text(.profileButton)
-            }
-            .accessibilityIdentifier(Accessibility.Feed.profileButton)
-            .foregroundStyle(Color.zandriDust)
-            .frame(maxWidth: .infinity)
+    var newPostButton: some View {
+        Button {
+            isShowingNewPost = true
+        } label: {
+            Image(systemName: "plus")
+                .font(.title2.bold())
+                .foregroundStyle(Color.screamingSkull)
+                .frame(width: 60, height: 60)
+                .background(Color.khorneRed, in: .circle)
+                .overlay(Circle().stroke(Color.tallarnSand, lineWidth: 2))
         }
-        .font(.caption)
-        .tracking(1)
-        .padding(.vertical, 10)
-        .background(Color.barBackground)
-        .overlay(alignment: .top) { Hairline() }
+        .accessibilityIdentifier(Accessibility.Feed.newPostButton)
     }
     
     var cardDivider: some View {

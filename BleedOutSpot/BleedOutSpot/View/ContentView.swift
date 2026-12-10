@@ -7,25 +7,27 @@
 
 import SwiftUI
 import SwiftData
+import ModelPaints
 
 struct ContentView: View {
-    @State private var routerPath = Router()
-    
     var body: some View {
-        NavigationStack(path: $routerPath.path) {
-            FeedView()
-                .navigationDestination(for: Route.self) { route in
-                    switch route {
-                    case .post(let post, let showComments):
-                        PostView(post: post, navigateToComments: showComments)
-                    case .profile:
-                        ProfileView()
-                    case .settings:
-                        SettingsView()
-                    }
-                }
+        TabView {
+            Tab(String(localized: .feedTab), systemImage: "book.closed") {
+                NavigationStack { FeedView() }
+            }
+            .accessibilityIdentifier(Accessibility.TabBar.feed)
+
+            Tab(String(localized: .profileTab), systemImage: "person") {
+                NavigationStack { ProfileView() }
+            }
+            .accessibilityIdentifier(Accessibility.TabBar.profile)
+
+            Tab(String(localized: .settingsTab), systemImage: "gearshape") {
+                SettingsView()
+            }
+            .accessibilityIdentifier(Accessibility.TabBar.settings)
         }
-        .environment(routerPath)
+        .tint(Color.tallarnSand)
     }
 }
 

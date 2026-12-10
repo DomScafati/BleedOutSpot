@@ -11,7 +11,7 @@ import ModelPaints
 struct ProfileView: View {
     @State private var viewModel = ProfileViewModel()
     @Environment(\.dismiss) private var dismiss
-    @Environment(Router.self) private var router
+    @Environment(\.isPresented) private var isPresented
 
     private let columns = [GridItem(.flexible(), spacing: 12),
                            GridItem(.flexible(), spacing: 12)]
@@ -32,18 +32,21 @@ struct ProfileView: View {
 
     var backBar: some View {
         HStack {
-            Button {
-                dismiss()
-            } label: {
-                Image(systemName: "chevron.left")
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(Color.screamingSkull)
-                    .frame(width: 44, height: 44)
+            if isPresented {
+                Button {
+                    dismiss()
+                } label: {
+                    Image(systemName: "chevron.left")
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(Color.screamingSkull)
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityIdentifier(Accessibility.Profile.backButton)
             }
-            .accessibilityIdentifier(Accessibility.Profile.backButton)
 
             Spacer()
         }
+        .frame(height: 44)
         .padding(.horizontal, 8)
         .background(Color.feedBackground)
     }
@@ -98,8 +101,8 @@ struct ProfileView: View {
                                                topTrailingRadius: 96,
                                                style: .circular)
 
-        return Button {
-            router.push(.post(post, showComments: false))
+        return NavigationLink {
+            PostView(post: post, navigateToComments: false)
         } label: {
             VStack(alignment: .leading, spacing: 0) {
                 // The clear color sets the size, so the photo can't stretch the card
@@ -134,5 +137,4 @@ struct ProfileView: View {
     NavigationStack {
         ProfileView()
     }
-    .environment(Router())
 }

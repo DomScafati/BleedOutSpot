@@ -13,10 +13,14 @@ enum Accessibility {
         static let locationButton = "feed.locationButton"
         static let commentsButton = "feed.commentsButton"
 
-        // Bottom bar
-        static let chronicleTab = "feed.chronicleTab"
+        // Floating button
         static let newPostButton = "feed.newPostButton"
-        static let profileButton = "feed.profileButton"
+    }
+
+    enum TabBar {
+        static let feed = "tabBar.feed"
+        static let profile = "tabBar.profile"
+        static let settings = "tabBar.settings"
     }
 
     enum Post {
