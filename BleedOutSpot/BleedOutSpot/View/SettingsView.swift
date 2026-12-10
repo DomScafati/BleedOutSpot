@@ -9,7 +9,14 @@ import SwiftUI
 import ModelPaints
 
 struct SettingsView: View {
+    @Environment(Session.self) private var session
+
     var body: some View {
-        Color.auricArmourGold
+        Button("Log Out", role: .destructive) {
+            session.logOut()
+        }
+        .accessibilityIdentifier(Accessibility.Settings.logOutButton)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.feedBackground)
     }
 }

@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct User: Hashable {
+struct User: Hashable, Codable {
     let id: UUID
     let name: String
     let email: String

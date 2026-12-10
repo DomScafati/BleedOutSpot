@@ -52,6 +52,12 @@
         }
       }
     },
+    "CREATE PROFILE" : {
+
+    },
+    "Email" : {
+
+    },
     "feedTab" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -89,7 +95,13 @@
     "LOCATION NAME" : {
 
     },
+    "Log Out" : {
+
+    },
     "Mark Your Spot" : {
+
+    },
+    "Name" : {
 
     },
     "OPEN IN MAPS" : {

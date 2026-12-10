@@ -9,12 +9,16 @@ import SwiftUI
 import ModelPaints
 
 struct ProfileView: View {
-    @State private var viewModel = ProfileViewModel()
+    @State private var viewModel: ProfileViewModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.isPresented) private var isPresented
 
     private let columns = [GridItem(.flexible(), spacing: 12),
                            GridItem(.flexible(), spacing: 12)]
+
+    init(user: User) {
+        _viewModel = State(initialValue: ProfileViewModel(user: user))
+    }
 
     var body: some View {
         ScrollView {
@@ -135,6 +139,6 @@ struct ProfileView: View {
 
 #Preview {
     NavigationStack {
-        ProfileView()
+        ProfileView(user: User.sampleUsers[0])
     }
 }

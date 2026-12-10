@@ -60,7 +60,7 @@ struct FeedView: View {
         return VStack(alignment: .leading, spacing: 0) {
             // Header
             NavigationLink {
-                ProfileView()
+                ProfileView(user: post.user)
             } label: {
                 AuthorRow(post: post)
             }

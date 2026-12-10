@@ -9,8 +9,11 @@ import SwiftUI
 
 @Observable
 class ProfileViewModel {
-    // Sample user until there's a signed-in or selected user
-    let user: User = User.sampleUsers[0]
+    let user: User
+
+    init(user: User) {
+        self.user = user
+    }
 
     var posts: [Post] {
         Post.samplePosts.filter { $0.user == user }

@@ -46,6 +46,16 @@ enum Accessibility {
         static let postButton = "profile.postButton"
     }
 
+    enum Login {
+        static let nameField = "login.nameField"
+        static let emailField = "login.emailField"
+        static let createButton = "login.createButton"
+    }
+
+    enum Settings {
+        static let logOutButton = "settings.logOutButton"
+    }
+
     enum LocationSheet {
         static let closeButton = "locationSheet.closeButton"
         static let openInMapsButton = "locationSheet.openInMapsButton"

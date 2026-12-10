@@ -10,7 +10,20 @@ import SwiftData
 import ModelPaints
 
 struct ContentView: View {
+    @State private var session = Session()
+
     var body: some View {
+        Group {
+            if let user = session.currentUser {
+                tabs(user: user)
+            } else {
+                LoginView()
+            }
+        }
+        .environment(session)
+    }
+
+    func tabs(user: User) -> some View {
         TabView {
             Tab(String(localized: .feedTab), systemImage: "book.closed") {
                 NavigationStack { FeedView() }
@@ -18,7 +31,7 @@ struct ContentView: View {
             .accessibilityIdentifier(Accessibility.TabBar.feed)
 
             Tab(String(localized: .profileTab), systemImage: "person") {
-                NavigationStack { ProfileView() }
+                NavigationStack { ProfileView(user: user) }
             }
             .accessibilityIdentifier(Accessibility.TabBar.profile)
 

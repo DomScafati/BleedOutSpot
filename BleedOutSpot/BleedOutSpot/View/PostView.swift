@@ -72,7 +72,7 @@ struct PostView: View {
 
     var author: some View {
         NavigationLink {
-            ProfileView()
+            ProfileView(user: post.user)
         } label: {
             AuthorRow(post: post)
         }

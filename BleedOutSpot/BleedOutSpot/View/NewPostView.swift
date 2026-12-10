@@ -21,6 +21,7 @@ struct NewPostView: View {
     @State private var locationName = ""
     @State private var cause = ""
     @Environment(\.dismiss) private var dismiss
+    @Environment(Session.self) private var session
     private let onSave: (Post) -> Void
 
     init(onSave: @escaping (Post) -> Void) {
@@ -164,9 +165,9 @@ struct NewPostView: View {
 
     var recordButton: some View {
         Button {
-            // Sample user until there's a signed-in user
+            guard let user = session.currentUser else { return }
             let post = Post(id: UUID(),
-                            user: User.sampleUsers[0],
+                            user: user,
                             postedAt: Date(),
                             imageURL: URL(fileURLWithPath: ""),
                             location: locationName.isEmpty ? coordinatesPlaceholder : locationName,
@@ -206,7 +207,7 @@ struct NewPostView: View {
     }
 }
 
-private struct InputFieldStyle: ViewModifier {
+struct InputFieldStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .foregroundStyle(Color.screamingSkull)
