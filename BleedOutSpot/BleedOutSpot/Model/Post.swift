@@ -27,6 +27,33 @@ struct Post: Hashable, Identifiable {
     }
 }
 
+extension Post {
+    init(to dto: PostDTO) {
+        let unknownUser = User(id: UUID(),
+                               name: "unknown",
+                               email: "",
+                               userCreated: Date(),
+                               avatar: nil,
+                               friendIDs: [])
+        
+        self.init(id: dto.id,
+                  user: unknownUser,
+                  postedAt: dto.postedAt,
+                  imageURL: dto.imageURL,
+                  location: dto.location,
+                  causeOfDeath: dto.causeOfDeath,
+                  comments: [])
+    }
+}
+
+struct PostDTO: Decodable {
+    let id: UUID
+    let postedAt: Date
+    let imageURL: URL
+    let location: String
+    let causeOfDeath: String?
+}
+
 struct Comment: Hashable {
     let id: UUID
     let user: User
