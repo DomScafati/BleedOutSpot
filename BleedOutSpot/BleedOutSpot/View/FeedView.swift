@@ -10,7 +10,7 @@ import ModelPaints
 import MapKit
 
 struct FeedView: View {
-    @State var viewModel: FeedViewModel = FeedViewModel()
+    @State var viewModel: FeedViewModel = FeedViewModel(service: PostService())
     @State var selectedPost: Post?
     @State var selectedThread: Post?
     @State private var isShowingNewPost = false
@@ -34,8 +34,11 @@ struct FeedView: View {
         }
         .sheet(isPresented: $isShowingNewPost) {
             NewPostView { post in
-                viewModel.allPosts.insert(post, at: 0)
+                Task { await viewModel.save(post) }
             }
+        }
+        .task {
+            await viewModel.loadPosts()
         }
     }
     

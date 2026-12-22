@@ -16,10 +16,15 @@ enum PostServiceError: Error {
 
 protocol PostServiceable {
     func fetch(_ endpoint: String) async throws -> [PostDTO]
+    func create(_ post: PostDTO, at endpoint: String) async throws
 }
 
 class PostService: PostServiceable {
     var baseUrl: String
+    
+    init(baseUrl: String = "http://localhost:8080") {
+        self.baseUrl = baseUrl
+    }
     
     func fetch(_ endpoint: String) async throws -> [PostDTO]{
         guard let url = URL(string: "\(baseUrl)\(endpoint)") else {
@@ -44,7 +49,25 @@ class PostService: PostServiceable {
         return result
     }
     
-    init(baseUrl: String = "http://localhost:8080") {
-        self.baseUrl = baseUrl
+    func create(_ post: PostDTO, at endpoint: String) async throws {
+        guard let url = URL(string: "\(baseUrl + endpoint)") else {
+            throw PostServiceError.invalidUrl
+        }
+        
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try encoder.encode(post)
+        
+        let (_, response) = try await URLSession.shared.data(for: request)
+        
+        guard let httpUrlResponse = response as? HTTPURLResponse,
+              (200...299).contains(httpUrlResponse.statusCode) else {
+            let badStatus = response as? HTTPURLResponse
+            throw PostServiceError.invalidStatus(badStatus?.statusCode ?? 400)
+        }
     }
 }
