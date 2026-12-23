@@ -22,6 +22,7 @@ struct PostDTO: Content {
     var postedAt: Date
     var imageURL: URL
     var location: String
+    var authorName: String
     var causeOfDeath: String?
     
     // Model to DTO
@@ -30,6 +31,7 @@ struct PostDTO: Content {
         self.postedAt = post.postedAt
         self.imageURL = post.imageURL
         self.location = post.location
+        self.authorName = post.authorName
         self.causeOfDeath = post.causeOfDeath
     }
     
@@ -38,6 +40,7 @@ struct PostDTO: Content {
                     postedAt: postedAt,
                     imageURL: imageURL,
                     location: location,
+                    authorName: authorName,
                     causeOfDeath: causeOfDeath)
     }
 }

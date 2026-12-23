@@ -30,7 +30,7 @@ struct Post: Hashable, Identifiable {
 extension Post {
     init(dto: PostDTO) {
         let unknownUser = User(id: UUID(),
-                               name: "unknown",
+                               name: dto.authorName,
                                email: "",
                                userCreated: Date(),
                                avatar: nil,
@@ -51,6 +51,7 @@ struct PostDTO: Codable {
     let postedAt: Date
     let imageURL: URL
     let location: String
+    let authorName: String
     let causeOfDeath: String?
 }
 
@@ -60,6 +61,7 @@ extension PostDTO {
                   postedAt: post.postedAt,
                   imageURL: post.imageURL,
                   location: post.location,
+                  authorName: post.user.name,
                   causeOfDeath: post.causeOfDeath)
     }
 }

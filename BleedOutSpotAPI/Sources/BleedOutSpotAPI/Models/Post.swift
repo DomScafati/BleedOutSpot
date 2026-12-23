@@ -23,6 +23,9 @@ final class Post: Model, @unchecked Sendable {
     @Field(key: "location")
     var location: String
     
+    @Field(key: "author_name")
+    var authorName: String
+    
     @OptionalField(key: "cause_of_death")
     var causeOfDeath: String?
     
@@ -32,11 +35,13 @@ final class Post: Model, @unchecked Sendable {
          postedAt: Date,
          imageURL: URL,
          location: String,
+         authorName: String,
          causeOfDeath: String? = nil) {
         self.id = id
         self.postedAt = postedAt
         self.imageURL = imageURL
         self.location = location
+        self.authorName = authorName
         self.causeOfDeath = causeOfDeath
     }
 }
