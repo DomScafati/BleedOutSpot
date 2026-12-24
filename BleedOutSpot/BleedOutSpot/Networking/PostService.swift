@@ -14,6 +14,21 @@ enum PostServiceError: Error {
     case unknown
 }
 
+extension PostServiceError: LocalizedError {
+    var errorDescription: String? {
+        switch self {
+        case .invalidUrl:
+            "The server address is invalid."
+        case .decodingFailed:
+            "The server sent something the app couldn't read."
+        case .invalidStatus(let code):
+            "The server returned an error (\(code))."
+        case .unknown:
+            "Something went wrong."
+        }
+    }
+}
+
 protocol PostServiceable {
     func fetch(_ endpoint: String) async throws -> [PostDTO]
     func create(_ post: PostDTO, at endpoint: String) async throws

@@ -24,7 +24,7 @@ class FeedViewModel {
             let dtos = try await service.fetch(endpoint)
             allPosts = dtos.map { Post(dto: $0) }
         } catch {
-            errorMessage = "Couldn't load posts."
+            errorMessage = "Couldn't load posts. \(error.localizedDescription)"
         }
     }
     
@@ -36,7 +36,7 @@ class FeedViewModel {
         do {
             try await service.create(dto, at: endpoint)
         } catch {
-            errorMessage = "There was an error saving your post."
+            errorMessage = "Couldn't save your post. \(error.localizedDescription)"
         }
     }
 }

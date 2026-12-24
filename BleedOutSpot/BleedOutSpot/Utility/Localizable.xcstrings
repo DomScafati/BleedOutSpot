@@ -104,6 +104,9 @@
     "Name" : {
 
     },
+    "OK" : {
+
+    },
     "OPEN IN MAPS" : {
 
     },
@@ -137,6 +140,9 @@
           }
         }
       }
+    },
+    "Something went wrong" : {
+
     },
     "The Fallen" : {
 
