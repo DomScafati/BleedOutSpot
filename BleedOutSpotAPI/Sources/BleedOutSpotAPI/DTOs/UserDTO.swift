@@ -18,3 +18,13 @@ struct SignUpRequest: Content {
     var email: String
     var password: String
 }
+
+struct LoginRequest: Content {
+    var email: String
+    var password: String
+}
+
+struct LoginResponse: Content {
+    var token: String
+    var user: UserDTO
+}

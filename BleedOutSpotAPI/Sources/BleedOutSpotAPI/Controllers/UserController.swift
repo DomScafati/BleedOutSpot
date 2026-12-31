@@ -12,6 +12,7 @@ struct UserController: RouteCollection {
     func boot(routes: any Vapor.RoutesBuilder) throws {
         let users = routes.grouped("users")
         users.post(use: self.create)
+        routes.post("login", use: self.login)
     }
     
     @Sendable
@@ -41,5 +42,27 @@ struct UserController: RouteCollection {
         return UserDTO(id: try user.requireID(),
                        name: user.name,
                        email: user.email)
+    }
+    
+    @Sendable
+    func login(req: Request) async throws -> LoginResponse {
+        let body = try req.content.decode(LoginRequest.self)
+
+        guard let user = try await User.query(on: req.db)
+                .filter(\.$email == body.email.lowercased())
+                .first(),
+              try await req.password.async.verify(body.password, created: user.passwordHash)
+        else {
+            throw Abort(.unauthorized, reason: "Wrong email or password.")
+        }
+
+        let token = UserToken(value: [UInt8].random(count: 32).base64,
+                              userID: try user.requireID())
+        try await token.save(on: req.db)
+
+        return LoginResponse(token: token.value,
+                             user: UserDTO(id: try user.requireID(),
+                                           name: user.name,
+                                           email: user.email))
     }
 }
