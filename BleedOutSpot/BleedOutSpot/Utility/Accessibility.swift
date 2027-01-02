@@ -50,6 +50,8 @@ enum Accessibility {
         static let nameField = "login.nameField"
         static let emailField = "login.emailField"
         static let createButton = "login.createButton"
+        static let passwordField = "login.passwordField"
+        static let switchModeButton = "login.switchModeButton"
     }
 
     enum Settings {

@@ -13,6 +13,9 @@
     "Add an image" : {
 
     },
+    "Already have an account? Log in" : {
+
+    },
     "appSubtitle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -95,6 +98,9 @@
     "LOCATION NAME" : {
 
     },
+    "LOG IN" : {
+
+    },
     "Log Out" : {
 
     },
@@ -104,10 +110,16 @@
     "Name" : {
 
     },
+    "New here? Sign up" : {
+
+    },
     "OK" : {
 
     },
     "OPEN IN MAPS" : {
+
+    },
+    "Password" : {
 
     },
     "profileTab" : {
