@@ -14,14 +14,20 @@ class LoginViewModel {
     var password = ""
     var isSigningUp = false
 
-    var isValidLogin: Bool {
+    var canSubmit: Bool {
         let hasName = !name.trimmingCharacters(in: .whitespaces).isEmpty
-        let hasValidEmail = email.contains("@") && password.count >= 8 && !isSigningUp
-        
-        if hasName && hasValidEmail {
-            return true
+        let hasCredentials = email.contains("@") && password.count >= 8
+
+        if isSigningUp {
+            if hasName && hasCredentials {
+                return true
+            }
+        } else {
+            if hasCredentials {
+                return true
+            }
         }
-        
+
         return false
     }
     

@@ -54,8 +54,8 @@ struct LoginView: View {
                     .frame(maxWidth: .infinity, minHeight: 56)
                     .background(Color.khorneRed, in: .rect(cornerRadius: 4))
             }
-            .disabled(!viewModel.isValidLogin)
-            .opacity(viewModel.isValidLogin ? 1 : 0.5)
+            .disabled(!viewModel.canSubmit)
+            .opacity(viewModel.canSubmit ? 1 : 0.5)
             .accessibilityIdentifier(Accessibility.Login.createButton)
             
             Button(viewModel.isSigningUp ? "Already have an account? Log in"
